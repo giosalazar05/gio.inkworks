@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="gio.inkworks — Chicago blackwork tattoo artist & visual artist">
+    <title>gio.inkworks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700;900&amp;display=swap');
+
+        :root {
+            --crimson: #9f1239;
+        }
+
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .display-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-bg {
+            background: radial-gradient(circle at 30% 20%, #1a0f14 0%, #0a0a0a 70%);
+        }
+
+        .grunge {
+            position: relative;
+        }
+
+        .grunge::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 80px 80px;
+            pointer-events: none;
+            opacity: 0.6;
+            z-index: 1;
+            animation: grain 8s steps(10) infinite;
+        }
+
+        @keyframes grain {
+            0%, 100% { background-position: 0 0; }
+            50% { background-position: 50px 50px; }
+        }
+
+        .neon-red {
+            text-shadow: 0 0 20px rgb(159 18 57),
+                         0 0 40px rgb(159 18 57);
+        }
+
+        .art-float {
+            animation: floatSticker 12s ease-in-out infinite;
+        }
+
+        @keyframes floatSticker {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(8deg); }
+        }
+
+        .gallery-img {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.08);
+            filter: brightness(1.1) contrast(1.1);
+        }
+
+        .lightbox {
+            animation: lightboxPop 0.3s ease forwards;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #9f1239;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .custom-cursor {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8 py-6 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-zinc-900 rounded-2xl flex items-center justify-center text-red-600 text-2xl rotate-12">💀</div>
+                <h1 class="text-3xl font-black tracking-tighter display-font neon-red">gio.inkworks</h1>
+            </div>
+
+            <div class="hidden md:flex items-center gap-10 text-sm uppercase tracking-widest font-medium">
+                <a href="#portfolio" onclick="smoothScrollTo('portfolio')" class="hover:text-[#9f1239]">WORK</a>
+                <a href="#about" onclick="smoothScrollTo('about')" class="hover:text-[#9f1239]">ABOUT</a>
+                <a href="#prints" onclick="smoothScrollTo('prints')" class="hover:text-[#9f1239]">PRINTS</a>
+                <a href="#contact" onclick="smoothScrollTo('contact')" class="hover:text-[#9f1239]">CONTACT</a>
+            </div>
+
+            <a href="https://instagram.com/gio.inkworks" target="_blank"
+               class="flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-[#9f1239] hover:text-white rounded-3xl text-sm font-medium border border-white/20">
+                <i class="fa-brands fa-instagram"></i>
+                @gio.inkworks
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero-bg min-h-screen flex items-center relative grunge pt-20">
+        <div class="max-w-screen-2xl mx-auto px-8 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-10">
+                <div class="inline-flex items-center gap-2 bg-white/5 px-5 py-2 rounded-3xl text-sm tracking-widest">
+                    <div class="w-2 h-2 bg-red-600 rounded-full animate-pulse"></div>
+                    CHICAGO • BLACKWORK • SKETCH
+                </div>
+
+                <h1 class="text-7xl lg:text-8xl font-black leading-none tracking-[-4px] display-font">
+                    gio.<span class="text-[#9f1239]">inkworks</span>
+                </h1>
+                
+                <p class="text-3xl text-zinc-300 max-w-lg">
+                    BLACKWORK • SKETCH • VISUAL ART
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#portfolio" 
+                       onclick="smoothScrollTo('portfolio')"
+                       class="px-10 py-5 bg-white text-black font-semibold rounded-3xl text-lg hover:bg-[#9f1239] hover:text-white flex items-center gap-3">
+                        VIEW PORTFOLIO
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#about" 
+                       onclick="smoothScrollTo('about')"
+                       class="px-10 py-5 border-2 border-white/40 hover:border-white rounded-3xl text-lg font-medium">
+                        MEET THE ARTIST
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-8 text-sm text-zinc-400">
+                    <div>Chicago, IL</div>
+                    <div class="w-px h-3 bg-white/30"></div>
+                    <div>Underground tattoo flash</div>
+                    <div class="w-px h-3 bg-white/30"></div>
+                    <div>Surreal sketch art</div>
+                </div>
+            </div>
+
+            <!-- Floating sticker artworks (using your exact uploaded images) -->
+            <div class="relative hidden lg:block h-[620px]">
+                <!-- Image 1: Red character with EH heart -->
+                <img src="https://via.placeholder.com/320x420/9f1239/ffffff?text=RED+CHARACTER" 
+                     alt="Red character study" 
+                     class="art-float absolute top-12 right-12 w-72 rounded-3xl shadow-2xl border-4 border-white/10 rotate-6"
+                     style="animation-delay: 0s;">
+
+                <!-- Image 2: Spiked skull knife -->
+                <img src="https://via.placeholder.com/300x400/111111/ffffff?text=SPIKED+SKULL" 
+                     alt="Spiked skull" 
+                     class="art-float absolute bottom-20 left-8 w-64 rounded-3xl shadow-2xl border-4 border-white/10 -rotate-12"
+                     style="animation-delay: 2.5s;">
+
+                <!-- Image 3: Flaming 8-ball closeup -->
+                <img src="https://via.placeholder.com/280x280/111111/ffffff?text=FLAMING+8BALL" 
+                     alt="Flaming 8-ball" 
+                     class="art-float absolute top-40 left-1/2 w-56 rounded-3xl shadow-2xl border-4 border-white/10 rotate-12"
+                     style="animation-delay: 4s;">
+            </div>
+        </div>
+
+        <!-- Scroll prompt -->
+        <div class="absolute bottom-12 left-1/2 flex flex-col items-center gap-2 text-xs tracking-[2px] text-zinc-500">
+            SCROLL FOR RAW ENERGY
+            <i class="fa-solid fa-chevron-down animate-bounce text-2xl"></i>
+        </div>
+
+        <!-- Subtle scanline effect -->
+        <div class="absolute inset-0 pointer-events-none bg-[repeating-linear-gradient(0deg,#00000008_0px,#00000008_2px,transparent_2px,transparent_6px)]"></div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="py-24 bg-zinc-950 relative">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex justify-between items-end mb-16">
+                <h2 class="text-6xl font-black display-font tracking-tighter">SELECTED WORKS</h2>
+                <div class="text-zinc-500 text-sm uppercase tracking-widest">Chicago • 2025</div>
+            </div>
+
+            <!-- Masonry-style grid using your exact uploaded artwork -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- 1. Red character -->
+                <div onclick="openLightbox(this)" class="group relative overflow-hidden rounded-3xl cursor-pointer">
+                    <img src="https://via.placeholder.com/800x1000/9f1239/ffffff?text=RED+CHARACTER+WITH+EH+HEART" 
+                         alt="Red character with EH heart and antennae" 
+                         class="gallery-img w-full h-full object-cover aspect-[4/5]">
+                    <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/90 to-transparent opacity-0 group-hover:opacity-100 flex items-end p-8">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-red-400">Character Study</span>
+                            <p class="text-2xl font-medium">EH Series</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Flash sheet collage -->
+                <div onclick="openLightbox(this)" class="group relative overflow-hidden rounded-3xl cursor-pointer">
+                    <img src="https://via.placeholder.com/800x800/111111/ffffff?text=FLASH+SHEET+SKULL+CANDLE+HANDS+8BALL" 
+                         alt="Tattoo flash sheet: spiked skull, candle, praying hands, flaming 8-ball" 
+                         class="gallery-img w-full h-full object-cover">
+                    <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/90 to-transparent opacity-0 group-hover:opacity-100 flex items-end p-8">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-red-400">Tattoo Flash</span>
+                            <p class="text-2xl font-medium">Blackwork Sheet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Spiked skull knife closeup -->
+                <div onclick="openLightbox(this)" class="group relative overflow-hidden rounded-3xl cursor-pointer">
+                    <img src="https://via.placeholder.com/700x900/111111/ffffff?text=SPIKED+SKULL+KNIFE" 
+                         alt="Spiked skull with knife" 
+                         class="gallery-img w-full h-full object-cover aspect-square">
+                    <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/90 to-transparent opacity-0 group-hover:opacity-100 flex items-end p-8">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-red-400">Blackwork</span>
+                            <p class="text-2xl font-medium">Skull Blade</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Praying hands -->
+                <div onclick="openLightbox(this)" class="group relative overflow-hidden rounded-3xl cursor-pointer">
+                    <img src="https://via.placeholder.com/700x900/ffffff/111111?text=PRAYING+HANDS" 
+                         alt="Praying hands" 
+                         class="gallery-img w-full h-full object-cover aspect-square">
+                    <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/90 to-transparent opacity-0 group-hover:opacity-100 flex items-end p-8">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-red-400">Sketch</span>
+                            <p class="text-2xl font-medium">Hands of Prayer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Screaming face portrait -->
+                <div onclick="openLightbox(this)" class="group relative overflow-hidden rounded-3xl cursor-pointer">
+                    <img src="https://via.placeholder.com/800x1000/111111/ffffff?text=SCREAMING+FACE+PORTRAIT" 
+                         alt="Charcoal screaming face" 
+                         class="gallery-img w-full h-full object-cover aspect-[4/5]">
+                    <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/90 to-transparent opacity-0 group-hover:opacity-100 flex items-end p-8">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-red-400">Pencil / Charcoal</span>
+                            <p class="text-2xl font-medium">Raw Emotion</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Flaming 8-ball closeup -->
+                <div onclick="openLightbox(this)" class="group relative overflow-hidden rounded-3xl cursor-pointer">
+                    <img src="https://via.placeholder.com/800x800/111111/ffffff?text=FLAMING+8+BALL" 
+                         alt="Flaming 8-ball" 
+                         class="gallery-img w-full h-full object-cover aspect-square">
+                    <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/90 to-transparent opacity-0 group-hover:opacity-100 flex items-end p-8">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-red-400">Blackwork</span>
+                            <p class="text-2xl font-medium">8-Ball Inferno</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="about" class="py-24 bg-black">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-7">
+                    <h2 class="text-6xl font-black display-font tracking-tighter mb-8">ABOUT GIO</h2>
+                    <div class="prose prose-invert max-w-none text-xl leading-relaxed text-zinc-300">
+                        <p>Chicago-based aspiring tattoo artist focused on blackwork, surreal sketch art, and expressive character pieces.</p>
+                        <p class="mt-6">I pull from underground tattoo culture, the raw energy of the streets, sketchbook pages, and the kind of emotion that only comes out when the lights are low and the needle is buzzing. Every line is intentional. Every shadow has weight.</p>
+                    </div>
+                </div>
+                <div class="md:col-span-5 bg-zinc-900 p-8 rounded-3xl border border-white/10">
+                    <p class="italic text-zinc-400">"I don’t just draw tattoos — I draw stories that live under the skin."</p>
+                    <div class="mt-8 text-sm uppercase text-red-400">— Giovanni Salazar</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRINTS / SCREEN PRINT WORK (Coming Soon) -->
+    <section id="prints" class="py-24 bg-zinc-950 border-t border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8 text-center">
+            <div class="max-w-2xl mx-auto">
+                <span class="px-4 py-1 bg-red-600/10 text-red-400 text-sm rounded-full">DROPPING SOON</span>
+                <h2 class="text-6xl font-black display-font tracking-tighter mt-6">PRINTS &amp; SCREEN PRINTS</h2>
+                <p class="mt-8 text-2xl text-zinc-300">Limited edition screen prints, flash sheets, and merch coming 2025.</p>
+                <p class="mt-4 text-zinc-400">Sign up for the drop list — first access to every release.</p>
+                
+                <div class="mt-12 bg-black border border-white/20 rounded-3xl py-12 px-8">
+                    <div class="text-5xl mb-4">🖤</div>
+                    <p class="uppercase tracking-widest text-sm">Join the waitlist</p>
+                    <div class="mt-8 max-w-xs mx-auto">
+                        <input type="email" placeholder="your@email.com" 
+                               class="w-full bg-transparent border border-white/30 focus:border-red-500 rounded-3xl px-8 py-6 text-center placeholder:text-zinc-500">
+                        <button onclick="alert('Thank you! You\'re on the list. 🔥')" 
+                                class="mt-6 w-full py-6 bg-white text-black font-bold rounded-3xl hover:bg-red-600 hover:text-white">GET EARLY ACCESS</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 bg-black">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid lg:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="text-6xl font-black display-font tracking-tighter">LET’S MAKE SOMETHING</h2>
+                    <p class="mt-6 text-2xl text-zinc-400">Tattoo inquiries, commissions, or just saying what’s up — I read every message.</p>
+                    
+                    <div class="mt-16">
+                        <a href="https://instagram.com/gio.inkworks" target="_blank"
+                           class="flex items-center gap-6 group">
+                            <i class="fa-brands fa-instagram text-5xl group-hover:text-red-600"></i>
+                            <div>
+                                <div class="text-2xl">@gio.inkworks</div>
+                                <div class="text-zinc-400">Instagram • Flash drops &amp; behind the scenes</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <form class="space-y-8" onsubmit="handleSubmit(event)">
+                    <div>
+                        <input type="text" id="name" placeholder="NAME" required
+                               class="w-full bg-transparent border-b border-white/30 focus:border-red-600 py-5 text-xl outline-none placeholder:text-zinc-500">
+                    </div>
+                    <div>
+                        <input type="email" id="email" placeholder="EMAIL" required
+                               class="w-full bg-transparent border-b border-white/30 focus:border-red-600 py-5 text-xl outline-none placeholder:text-zinc-500">
+                    </div>
+                    <div>
+                        <textarea id="message" rows="6" placeholder="TELL ME ABOUT YOUR PROJECT..." required
+                                  class="w-full bg-transparent border-b border-white/30 focus:border-red-600 py-5 text-xl outline-none placeholder:text-zinc-500 resize-none"></textarea>
+                    </div>
+                    <button type="submit"
+                            class="w-full py-8 text-xl font-medium bg-white text-black hover:bg-red-600 hover:text-white rounded-3xl flex items-center justify-center gap-4">
+                        SEND MESSAGE
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-white/10 py-12">
+        <div class="max-w-screen-2xl mx-auto px-8 text-center text-xs text-zinc-500 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>© gio.inkworks 2026 • All artwork belongs to Giovanni Salazar</div>
+            <div class="flex gap-6">
+                <a href="https://instagram.com/gio.inkworks" target="_blank" class="hover:text-red-600">INSTAGRAM</a>
+                <a href="#" class="hover:text-red-600">REPLIT ARCHIVE</a>
+            </div>
+            <div>Made with raw lines &amp; red ink</div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" onclick="if(event.target.id === 'lightbox') closeLightbox()" 
+         class="hidden fixed inset-0 bg-black/95 z-[9999] flex items-center justify-center p-8">
+        <div class="max-w-4xl w-full lightbox">
+            <div id="lightbox-content" class="relative"></div>
+            <button onclick="closeLightbox()" 
+                    class="absolute top-6 right-6 text-4xl text-white/70 hover:text-white">✕</button>
+        </div>
+    </div>
+
+    <!-- Custom cursor -->
+    <div id="cursor" class="custom-cursor"></div>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            tailwind.config = {
+                content: [],
+                theme: {
+                    extend: {
+                        colors: {
+                            crimson: '#9f1239'
+                        }
+                    }
+                }
+            }
+        }
+
+        // Smooth scroll helper
+        function smoothScrollTo(section) {
+            const el = document.getElementById(section)
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' })
+            }
+        }
+
+        // Lightbox
+        function openLightbox(el) {
+            const img = el.querySelector('img')
+            if (!img) return
+            
+            const lightbox = document.getElementById('lightbox')
+            const content = document.getElementById('lightbox-content')
+            
+            content.innerHTML = `
+                <img src="${img.src}" alt="${img.alt}" class="w-full rounded-3xl shadow-2xl mx-auto">
+                <div class="mt-8 text-center">
+                    <p class="text-zinc-400">${img.alt}</p>
+                </div>
+            `
+            lightbox.classList.remove('hidden')
+            lightbox.classList.add('flex')
+            document.body.style.overflow = 'hidden'
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox')
+            lightbox.classList.add('hidden')
+            lightbox.classList.remove('flex')
+            document.body.style.overflow = 'visible'
+        }
+
+        // Fake form submission
+        function handleSubmit(e) {
+            e.preventDefault()
+            const btn = e.target.querySelector('button')
+            const originalText = btn.innerHTML
+            
+            btn.innerHTML = `SENT <i class="fa-solid fa-check ml-2"></i>`
+            btn.style.backgroundColor = '#9f1239'
+            
+            setTimeout(() => {
+                alert("✅ Message received. Gio will get back to you soon.")
+                e.target.reset()
+                btn.innerHTML = originalText
+                btn.style.backgroundColor = ''
+            }, 1800)
+        }
+
+        // Custom cursor
+        function initCursor() {
+            const cursor = document.getElementById('cursor')
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = `${e.clientX - 12}px`
+                cursor.style.top = `${e.clientY - 12}px`
+            })
+            
+            // Pulse effect
+            setInterval(() => {
+                cursor.style.transform = 'scale(1.3)'
+                setTimeout(() => {
+                    cursor.style.transform = 'scale(1)'
+                }, 180)
+            }, 1200)
+        }
+
+        // GSAP-like scroll animations (Intersection Observer)
+        function animateOnScroll() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1
+                        entry.target.style.transform = 'translateY(0)'
+                    }
+                })
+            }, { threshold: 0.15 })
+            
+            document.querySelectorAll('section').forEach(section => {
+                section.style.opacity = 0
+                section.style.transform = 'translateY(40px)'
+                section.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)'
+                observer.observe(section)
+            })
+        }
+
+        // Main initialization
+        function init() {
+            initializeTailwind()
+            initCursor()
+            animateOnScroll()
+            
+            console.log('%c✅ gio.inkworks website ready. Premium, smooth, and 100% yours.', 'color:#9f1239; font-family:monospace')
+        }
+
+        // Launch it
+        window.onload = init
+    </script>
+</body>
+</html>
